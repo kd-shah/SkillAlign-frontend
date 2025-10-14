@@ -116,7 +116,7 @@ function App() {
 
   return (
     <ThemeProvider>
-      <div className="w-screen h-screen w-full bg-background text-foreground transition-colors duration-200 xl:overflow-hidden">
+      <div className="w-screen h-screen w-full bg-background dark:bg-background text-foreground transition-colors duration-200 xl:overflow-hidden">
         <Header />
 
         <main className="h-[calc(100vh-4rem)] py-6 xl:overflow-hidden">
