@@ -77,7 +77,8 @@ function App() {
   useEffect(() => {
     const fetchEvaluation = async () => {
       const sessionId = localStorage.getItem("sessionId");
-      if (!sessionId) return;
+      if (!sessionId || sessionId === "null" || sessionId === "undefined")
+        return;
 
       try {
         const response = await fetch(
@@ -143,7 +144,7 @@ function App() {
                       handleAnalyze();
                     }}
                     disabled={!hasData || isAnalyzing}
-                    className="w-full bg-primary text-primary-foreground px-4 py-3 rounded-md hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
+                    className="w-full bg-[var(--color-primary)] and text-[var(--color-primary-foreground)] px-4 py-3 rounded-md hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
                   >
                     {isAnalyzing ? "Analyzing..." : "Analyze Resume"}
                   </button>
@@ -155,7 +156,7 @@ function App() {
                       e.preventDefault();
                       handleReset();
                     }}
-                    className="w-full bg-primary text-primary-foreground px-4 py-3 rounded-md hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
+                    className="w-full bg-[var(--color-primary)] and text-[var(--color-primary-foreground)] px-4 py-3 rounded-md hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
                   >
                     Reset
                   </button>
@@ -165,32 +166,37 @@ function App() {
               {/* Right Column - Simple Message until API response */}
               <div className="xl:col-span-2 xl:h-full xl:overflow-y-auto custom-scrollbar">
                 {isAnalyzing ? (
-                  <div className="bg-card border border-border rounded-lg p-6">
-                    <div className="text-center space-y-3">
-                      <div className="flex items-center justify-center w-12 h-12 mx-auto bg-primary/10 rounded-full">
-                        <svg
-                          className="w-6 h-6 text-primary animate-spin"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                          />
-                        </svg>
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold text-foreground mb-1">
-                          Analyzing Your Resume
-                        </h3>
-                        <p className="text-sm text-muted-foreground">
-                          Our AI is comparing your resume with the job
-                          description...
-                        </p>
+                  <div>
+                    <h2 className="text-lg font-semibold text-foreground mb-2">
+                      Resume Analysis
+                    </h2>
+                    <div className="bg-card border border-border rounded-lg p-6">
+                      <div className="text-center space-y-3">
+                        <div className="flex items-center justify-center w-12 h-12 mx-auto bg-primary/10 rounded-full">
+                          <svg
+                            className="w-6 h-6 text-primary animate-spin"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                            />
+                          </svg>
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-semibold text-foreground mb-1">
+                            Analyzing Your Resume
+                          </h3>
+                          <p className="text-sm text-muted-foreground">
+                            Our AI is comparing your resume with the job
+                            description...
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -201,32 +207,38 @@ function App() {
                     hasData={true}
                   />
                 ) : (
-                  <div className="bg-card border border-border rounded-lg p-6">
-                    <div className="text-center space-y-3">
-                      <div className="flex items-center justify-center w-12 h-12 mx-auto bg-muted rounded-full">
-                        <svg
-                          className="w-6 h-6 text-muted-foreground"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-                          />
-                        </svg>
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold text-foreground mb-1">
-                          Ready for Analysis
-                        </h3>
-                        <p className="text-sm text-muted-foreground">
-                          Upload your resume and add a job description, then
-                          click "Analyze Resume" to get AI-powered suggestions.
-                        </p>
+                  <div>
+                    <h2 className="text-lg font-semibold text-foreground mb-2">
+                      Resume Analysis
+                    </h2>
+                    <div className="bg-card border border-border rounded-lg p-6">
+                      <div className="text-center space-y-3">
+                        <div className="flex items-center justify-center w-12 h-12 mx-auto bg-muted rounded-full">
+                          <svg
+                            className="w-6 h-6 text-muted-foreground"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                            />
+                          </svg>
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-semibold text-foreground mb-1">
+                            Ready for Analysis
+                          </h3>
+                          <p className="text-sm text-muted-foreground">
+                            Upload your resume and add a job description, then
+                            click "Analyze Resume" to get AI-powered
+                            suggestions.
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>

@@ -123,17 +123,17 @@ export function SuggestionsDisplay({
             </h2> */}
             <span className="text-sm text-muted-foreground">•</span>
             <p className="text-md font-bold text-muted-foreground">
-              {apiResponse.candidateName}
+              {apiResponse?.candidateName}
             </p>
           </div>
           <div className="text-right">
             <div className="text-2xl font-bold text-primary">
-              {apiResponse.overallMatchPercentage}%
+              {apiResponse?.overallMatchPercentage}%
             </div>
             <div className="text-xs text-muted-foreground">Match Score</div>
           </div>
         </div>
-        <p className="text-sm text-muted-foreground">{apiResponse.summary}</p>
+        <p className="text-sm text-muted-foreground">{apiResponse?.summary}</p>
       </div>
 
       {/* Skills Analysis */}
@@ -142,13 +142,13 @@ export function SuggestionsDisplay({
         <div className="bg-card border border-border rounded-lg p-4">
           <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center">
             <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-            Matched Skills ({apiResponse.matchedSkills.length})
+            Matched Skills ({apiResponse?.matchedSkills?.length})
           </h3>
           <div className="flex flex-wrap gap-2">
-            {apiResponse.matchedSkills.map((skill, index) => (
+            {apiResponse?.matchedSkills?.map((skill, index) => (
               <span
                 key={index}
-                className="px-2 py-1 bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-300 text-xs rounded-full"
+                className="px-2 py-1 rounded-full text-xs font-medium !bg-green-200 !text-green-800 dark:bg-green-900/40 dark:text-green-200"
               >
                 {skill}
               </span>
@@ -160,13 +160,13 @@ export function SuggestionsDisplay({
         <div className="bg-card border border-border rounded-lg p-4">
           <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center">
             <div className="w-2 h-2 bg-red-500 rounded-full mr-2"></div>
-            Missing Skills ({apiResponse.missingSkills.length})
+            Missing Skills ({apiResponse?.missingSkills?.length})
           </h3>
           <div className="flex flex-wrap gap-2">
-            {apiResponse.missingSkills.map((skill, index) => (
+            {apiResponse?.missingSkills?.map((skill, index) => (
               <span
                 key={index}
-                className="px-2 py-1 bg-red-100 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-xs rounded-full"
+                className="px-2 py-1 rounded-full text-xs font-medium !bg-red-200 !text-red-800 dark:bg-red-900/40 dark:text-red-200"
               >
                 {skill}
               </span>
@@ -176,17 +176,17 @@ export function SuggestionsDisplay({
       </div>
 
       {/* Weak Skills */}
-      {apiResponse.weakSkills.length > 0 && (
+      {apiResponse?.weakSkills?.length > 0 && (
         <div className="bg-card border border-border rounded-lg p-4">
           <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center">
             <div className="w-2 h-2 bg-yellow-500 rounded-full mr-2"></div>
-            Areas for Improvement ({apiResponse.weakSkills.length})
+            Areas for Improvement ({apiResponse?.weakSkills?.length})
           </h3>
           <div className="flex flex-wrap gap-2">
             {apiResponse.weakSkills.map((skill, index) => (
               <span
                 key={index}
-                className="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-300 text-xs rounded-full"
+                className="px-2 py-1 rounded-full text-xs font-medium !bg-yellow-200 !text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-200"
               >
                 {skill}
               </span>
@@ -202,7 +202,7 @@ export function SuggestionsDisplay({
           Suggested Improvements
         </h3>
         <div className="space-y-2">
-          {apiResponse.suggestedImprovements.map((improvement, index) => (
+          {apiResponse?.suggestedImprovements?.map((improvement, index) => (
             <div key={index} className="flex items-start space-x-2">
               <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0"></div>
               <p className="text-sm text-muted-foreground">{improvement}</p>
@@ -218,7 +218,7 @@ export function SuggestionsDisplay({
           Recommended Additions
         </h3>
         <div className="space-y-2">
-          {apiResponse.recommendedAdditions.map((addition, index) => (
+          {apiResponse?.recommendedAdditions?.map((addition, index) => (
             <div key={index} className="flex items-start space-x-2">
               <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0"></div>
               <p className="text-sm text-muted-foreground">{addition}</p>
@@ -239,7 +239,7 @@ export function SuggestionsDisplay({
               Clarity
             </h4>
             <p className="text-xs text-muted-foreground">
-              {apiResponse.resumeFeedback.clarity}
+              {apiResponse?.resumeFeedback?.clarity}
             </p>
           </div>
           <div>
@@ -247,7 +247,7 @@ export function SuggestionsDisplay({
               Structure
             </h4>
             <p className="text-xs text-muted-foreground">
-              {apiResponse.resumeFeedback.structure}
+              {apiResponse?.resumeFeedback?.structure}
             </p>
           </div>
           <div>
@@ -255,13 +255,13 @@ export function SuggestionsDisplay({
               Formatting
             </h4>
             <p className="text-xs text-muted-foreground">
-              {apiResponse.resumeFeedback.formatting}
+              {apiResponse?.resumeFeedback?.formatting}
             </p>
           </div>
           <div>
             <h4 className="text-xs font-medium text-foreground mb-1">Tone</h4>
             <p className="text-xs text-muted-foreground">
-              {apiResponse.resumeFeedback.tone}
+              {apiResponse?.resumeFeedback?.tone}
             </p>
           </div>
         </div>
