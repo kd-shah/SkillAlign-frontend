@@ -33,7 +33,7 @@ export function JobDescriptionInput({
           "
         />
         <div className="absolute bottom-3 right-3 text-xs text-muted-foreground">
-          {jobDescription.length} characters
+          {jobDescription?.length} characters
         </div>
       </div>
 
